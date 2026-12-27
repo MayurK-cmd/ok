@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Admissions Helpdesk — TOC Assignment 2 (Demo)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <p class="eyebrow">Theory of Computation · Assignment 2 · Topic 15</p>
+      <h1>College Admissions Helpdesk</h1>
+      <p class="subtitle">A deterministic finite-state-machine chatbot (demo data only)</p>
+    </div>
+    <div class="header-actions">
+      <span class="state-badge" aria-label="Current FSM state">State: <strong id="currentState">HOME</strong></span>
+      <button type="button" id="restartBtn" class="btn btn-secondary">Restart</button>
+      <button type="button" id="toggleInspectorBtn" class="btn btn-secondary" aria-expanded="true" aria-controls="inspector">Hide FSM inspector</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="chat-panel" aria-label="Admissions helpdesk chat">
+    <p class="demo-banner" id="demoBanner">Illustrative demo data — verify all fees, dates, eligibility and contact details on the official college website.</p>
+
+    <div id="chatLog" class="chat-log" aria-live="polite" aria-label="Conversation"></div>
+
+    <nav id="chipBar" class="chip-bar" aria-label="Suggested options"></nav>
+
+    <form id="chatForm" class="chat-form" autocomplete="off">
+      <label for="userInput" class="sr-only">Type your message, for example fees, help, back, menu or exit</label>
+      <input id="userInput" type="text" maxlength="260" placeholder="Type a choice, number, or command (help / back / menu / exit)…"
+             aria-describedby="inputHint">
+      <button type="submit" id="sendBtn" class="btn btn-primary">Send</button>
+    </form>
+    <p id="inputHint" class="hint">Enter submits. Numbers mean different things in different states — press Enter on an empty box does nothing.</p>
+  </section>
+
+  <aside id="inspector" class="inspector" aria-label="Finite state machine inspector">
+    <h2>FSM Inspector</h2>
+    <dl class="trace-facts">
+      <div><dt>Current state</dt><dd id="traceState">HOME</dd></div>
+      <div><dt>Last input</dt><dd id="traceInput">—</dd></div>
+      <div><dt>Input class</dt><dd id="traceClass">—</dd></div>
+      <div><dt>Next state</dt><dd id="traceNext">—</dd></div>
+      <div><dt>Transition</dt><dd id="traceKind">—</dd></div>
+    </dl>
+    <h3>Recent transitions (last 10)</h3>
+    <ol id="transitionLog" class="transition-log">
+      <li class="muted">No transitions yet. Restart clears this log.</li>
+    </ol>
+    <h3>How to demonstrate</h3>
+    <p class="muted">Type <code>1</code> at HOME, then <code>1</code> again in COURSES, then <code>1</code> in the answer
+    state: the same input <code>1</code> is reinterpreted by the current state, and the third <code>1</code> is rejected
+    with a self-loop. Try <code>help</code> anywhere — it never changes state.</p>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>Offline demo · HTML/CSS/vanilla JavaScript · No network requests, accounts or personal data collected.</p>
+</footer>
+
+<!-- Classic scripts, dependency order: data -> fsm -> app. No modules/fetch, so file:// works. -->
+<script src="data.js"></script>
+<script src="fsm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
